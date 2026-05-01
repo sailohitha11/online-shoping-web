@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Checkout – ShopZone{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1 class="section-title">📦 Checkout</h1>
+  <div class="checkout-layout">
+
+    <!-- SHIPPING FORM -->
+    <div class="checkout-form-wrap">
+      <h2>Shipping Details</h2>
+      <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" value="{{ user.get_full_name|default:user.username }}" readonly class="input-readonly">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" value="{{ user.email }}" readonly class="input-readonly">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" name="phone" id="phone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Delivery Address *</label>
+          <textarea name="address" id="address" rows="4" placeholder="House No., Street, City, State, PIN" required></textarea>
+        </div>
+
+        <h2 style="margin-top:30px;">Payment Method</h2>
+        <div class="payment-options">
+          <label class="payment-option active">
+            <input type="radio" name="payment" value="cod" checked> Cash on Delivery
+          </label>
+          <label class="payment-option disabled" title="Coming soon">
+            <input type="radio" name="payment" value="online" disabled> Online Payment (Coming Soon)
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block btn-lg" style="margin-top:30px;">
+          ✔ Place Order
+        </button>
+      </form>
+    </div>
+
+    <!-- ORDER REVIEW -->
+    <div class="cart-summary">
+      <h2>Your Order</h2>
+      {% for item in cart_items %}
+      <div class="summary-row">
+        <span>{{ item.product.name }} × {{ item.qty }}</span>
+        <span>₹{{ item.subtotal }}</span>
+      </div>
+      {% endfor %}
+      <hr>
+      <div class="summary-row total">
+        <span>Total</span><span>₹{{ total }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

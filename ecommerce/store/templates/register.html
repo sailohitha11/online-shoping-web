@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Register – ShopZone{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-icon">👤</div>
+    <h1>Create Account</h1>
+    <p class="auth-sub">Join ShopZone and start shopping!</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <span class="field-error">{{ field.errors|join:", " }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn-primary btn-block btn-lg">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/accounts/login/">Login here</a></p>
+  </div>
+</div>
+{% endblock %}

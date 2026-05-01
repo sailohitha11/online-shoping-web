@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}ShopZone – Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover Amazing Products</h1>
+    <p>Shop the latest trends at unbeatable prices.</p>
+    <a href="#products" class="btn-primary">Shop Now →</a>
+  </div>
+</section>
+
+<!-- CATEGORY FILTER -->
+<div class="container">
+  <div class="filters">
+    <a href="/" class="filter-tag {% if not selected_category %}active{% endif %}">All</a>
+    {% for cat in categories %}
+    <a href="/?category={{ cat.id }}{% if query %}&q={{ query }}{% endif %}"
+       class="filter-tag {% if selected_category == cat.id|stringformat:'s' %}active{% endif %}">
+      {{ cat.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <h2 class="section-title" id="products">
+    {% if query %}Results for "{{ query }}"{% else %}Featured Products{% endif %}
+  </h2>
+
+  {% if products %}
+  <div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+        <div class="product-placeholder">🛍️</div>
+      {% endif %}
+      <div class="product-body">
+        <span class="product-category">{{ product.category.name|default:"General" }}</span>
+        <h3>{{ product.name }}</h3>
+        <p class="product-price">₹{{ product.price }}</p>
+        <div class="product-actions">
+          <a href="/product/{{ product.id }}/" class="btn-outline">View Details</a>
+          <a href="/cart/add/{{ product.id }}/" class="btn-primary btn-sm">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <div class="empty-state">
+      <p>😕 No products found. Try a different search.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

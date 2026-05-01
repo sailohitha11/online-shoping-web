@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}My Store{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/" class="brand">🛍️ ShopZone</a>
+    <form class="search-form" method="GET" action="/">
+      <input type="text" name="q" placeholder="Search products…" value="{{ query|default:'' }}">
+      <button type="submit">🔍</button>
+    </form>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      {% if user.is_authenticated %}
+        <a href="/my-orders/">My Orders</a>
+        <a href="/accounts/logout/">Logout ({{ user.username }})</a>
+      {% else %}
+        <a href="/accounts/login/">Login</a>
+        <a href="/register/">Register</a>
+      {% endif %}
+      <a href="/cart/" class="cart-link">🛒 Cart <span class="badge">{{ cart_count }}</span></a>
+    </div>
+  </nav>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+  <div class="messages">
+    {% for msg in messages %}
+      <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- CONTENT -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2024 ShopZone &mdash; Built with Django &amp; ❤️</p>
+  </footer>
+
+  <script src="{% static 'js/cart.js' %}"></script>
+</body>
+</html>

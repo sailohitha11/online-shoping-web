@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart – ShopZone{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1 class="section-title">🛒 Your Shopping Cart</h1>
+
+  {% if cart_items %}
+  <div class="cart-layout">
+
+    <!-- CART TABLE -->
+    <div class="cart-table-wrap">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart_items %}
+          <tr>
+            <td class="cart-product">
+              {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+              {% else %}
+                <span class="mini-icon">🛍️</span>
+              {% endif %}
+              <span>{{ item.product.name }}</span>
+            </td>
+            <td>₹{{ item.product.price }}</td>
+            <td>
+              <form method="POST" action="/cart/update/{{ item.product.id }}/" class="qty-form">
+                {% csrf_token %}
+                <div class="qty-control sm">
+                  <button type="submit" name="quantity" value="{{ item.qty|add:'-1' }}">−</button>
+                  <span>{{ item.qty }}</span>
+                  <button type="submit" name="quantity" value="{{ item.qty|add:'1' }}">+</button>
+                </div>
+              </form>
+            </td>
+            <td>₹{{ item.subtotal }}</td>
+            <td>
+              <a href="/cart/remove/{{ item.product.id }}/" class="remove-btn" title="Remove">✕</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal</span><span>₹{{ total }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span><span class="free">FREE</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span><span>₹{{ total }}</span>
+      </div>
+      <a href="/checkout/" class="btn-primary btn-block">Proceed to Checkout →</a>
+      <a href="/" class="btn-outline btn-block" style="margin-top:10px;">Continue Shopping</a>
+    </div>
+
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>😕 Your cart is empty!</p>
+    <a href="/" class="btn-primary" style="margin-top:20px;">Start Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
